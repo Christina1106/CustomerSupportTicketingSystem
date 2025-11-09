@@ -1,0 +1,6 @@
+@CSTSystem_HostAddress = http://localhost:5029
+
+GET {{CSTSystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
