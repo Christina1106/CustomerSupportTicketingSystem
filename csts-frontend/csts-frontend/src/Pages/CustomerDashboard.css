@@ -1,0 +1,197 @@
+/* Customer Dashboard - matches Home/Admin theme */
+.customer-dashboard {
+  padding: 28px;
+  background: #f8fafc;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, Arial, sans-serif;
+  color: #203243;
+}
+
+/* header */
+.cd-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  margin-bottom:18px;
+}
+.cd-header h3 { margin:0; font-size:1.3rem; color:#203243; }
+.cd-muted { color:#4b5563; margin-top:6px; }
+
+/* stats */
+.cd-stats { display:flex; gap:12px; align-items:center; }
+.cd-card { background:#fff; padding:10px 14px; border-radius:10px; box-shadow:0 6px 18px rgba(11,20,30,0.04); text-align:center; min-width:88px; }
+.cd-card-title { color:#64748b; font-size:0.85rem; }
+.cd-card-value { font-weight:700; font-size:1.1rem; color:#203243; }
+
+/* sections */
+.cd-section { margin-top:18px; }
+.cd-panel { background:#fff; padding:18px; border-radius:12px; box-shadow:0 6px 18px rgba(11,20,30,0.04); }
+
+/* form */
+.cd-panel form { display:flex; flex-direction:column; gap:10px; }
+
+/* Inputs - unchanged */
+.cd-panel input, .cd-panel textarea, .cd-panel select {
+  padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:#f9fafb; color:#203243;
+}
+.cd-panel input:focus, .cd-panel textarea:focus, .cd-panel select:focus {
+  outline:none; border-color:#2563eb; background:#fff; box-shadow:0 0 0 2px rgba(37,99,235,0.15);
+}
+
+/* Submit button — keep full-width look, but prevent overlap by layering modals above page (see modal z-index below).
+   Also add a small max-width so it won't visually slice across modals on some edge cases */
+.cd-panel button {
+  display:block;
+  padding:10px 12px;
+  border-radius:8px;
+  border:none;
+  background:#2563eb;
+  color:#fff;
+  font-weight:600;
+  width:100%;
+  max-width:100%;
+  box-sizing: border-box;
+}
+
+/* If you want the submit to be narrower on very wide screens, uncomment the next block:
+.cd-panel button { max-width: 640px; margin-left: 0; }
+*/
+
+/* buttons */
+.cd-btn { padding:8px 12px; border-radius:8px; border:none; cursor:pointer; font-weight:600; }
+.cd-btn.primary { background:#2563eb; color:#fff; }
+.cd-btn.success { background:#22c55e; color:#fff; }
+.cd-btn.outline { background:transparent; border:1px solid #cbd5e1; color:#203243; }
+
+/* table */
+.cd-table-wrap { overflow-x:auto; margin-top:8px; }
+.cd-table { width:100%; border-collapse:collapse; min-width:700px; }
+.cd-table th, .cd-table td { padding:10px 12px; border-bottom:1px solid #eef2f7; text-align:left; color:#334155; }
+.cd-table thead th { background:#f1f5f9; font-weight:700; color:#203243; }
+.cd-empty { text-align:center; color:#64748b; }
+
+/* badges */
+.cd-badge { padding:6px 10px; border-radius:8px; font-weight:600; display:inline-block; }
+.cd-badge.open { background:#fff3bf; color:#92400e; }
+.cd-badge.resolved { background:#dcfce7; color:#166534; }
+.cd-badge.closed { background:#e6eef8; color:#0f172a; }
+
+/* modal - IMPORTANT: ensure modal/backdrop are above the page content so page buttons (like the full-width Submit) cannot visually slice through */
+.cd-modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:11000; /* <-- increased z-index so modal is always on top */
+}
+.cd-modal {
+  width:100%;
+  max-width:560px;
+  background:#fff;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 8px 30px rgba(11,20,30,0.15);
+  z-index:11001; /* <-- ensure modal box is higher than backdrop and page elements */
+}
+
+/* comments list */
+.cd-comments { list-style:none; padding:0; margin:0 0 12px; max-height:260px; overflow:auto; }
+.cd-comments li { padding:8px; border-radius:8px; background:#f8fafc; margin-bottom:8px; border:1px solid #e6eef8; }
+
+/* ------- FIX: make the comment textarea larger and match Agent modal style ------- */
+/* Previously the textarea felt small for typing. Increase min-height and padding. */
+.cd-modal textarea,
+.cd-panel textarea {
+  min-height: 90px;        /* larger typing area */
+  padding: 12px;
+  resize: vertical;        /* allow user to resize vertically */
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* modal actions */
+.cd-modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+
+/* loading */
+.cd-loading { padding:40px; text-align:center; color:#2563eb; font-weight:700; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .cd-header { flex-direction:column; align-items:flex-start; gap:12px; }
+  .cd-table { min-width:600px; }
+
+  /* ensure modal is comfortable on small screens */
+  .cd-modal { max-width: 92vw; padding: 14px; }
+}
+
+/* small accessibility tweak */
+button:focus { box-shadow:0 0 0 3px rgba(37,99,235,0.12); outline:none; }
+
+/* --- Customer dashboard action buttons: inline & aligned --- */
+/* target the actions cell in the tickets table */
+.cd-table .cd-actions,
+.cd-actions {
+  display: flex !important;            /* inline layout */
+  gap: 0.5rem;                         /* space between buttons */
+  align-items: center;                 /* vertical center */
+  justify-content: flex-end;           /* push to right of cell */
+  padding-right: 12px;                 /* consistent right padding */
+}
+
+/* ensure buttons share consistent height and margin */
+.cd-actions .cd-btn,
+.cd-actions button {
+  margin: 0;                           /* remove any default margins */
+  height: 38px;                        /* uniform height */
+  min-width: 96px;                     /* minimum width for visual balance */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  padding: 0 12px;
+}
+
+/* outline style (white background, border) — keep existing look but smaller padding */
+.cd-actions .cd-btn.outline,
+.cd-actions button.outline {
+  background: #fff;
+  border: 1px solid #e6eef6;
+  color: #0f1724;
+}
+
+/* primary style — blue filled button */
+.cd-actions .cd-btn.primary,
+.cd-actions button.primary {
+  background: #1e5fff; /* use your primary brand color */
+  color: #fff;
+  border: none;
+}
+
+/* reduce vertical gap below table rows so buttons feel aligned visually */
+.cd-table td, .cd-table th {
+  vertical-align: middle;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+/* small screens: stack actions vertically to avoid overflow */
+@media (max-width: 640px) {
+  .cd-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cd-actions .cd-btn,
+  .cd-actions button {
+    width: 100%;
+    min-width: unset;
+    height: 44px;
+  }
+}

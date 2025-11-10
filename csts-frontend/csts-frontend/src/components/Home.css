@@ -1,0 +1,129 @@
+/* Home.css - responsive (updated) */
+.home-wrapper { font-family: Inter, system-ui, Arial, sans-serif; padding: 24px; max-width:1200px; margin:0 auto; }
+
+.home-hero {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-top: 8px;
+}
+
+/* left column */
+.hero-left { flex: 1; min-width: 280px; }
+.hero-left h1 { font-size: clamp(28px, 5vw, 56px); margin:0 0 12px; line-height:1.05; color:#203243; }
+.hero-left p { color:#4b5563; margin-bottom:16px; max-width:640px; }
+
+/* right illustration */
+.hero-right { flex: 1; display:flex; justify-content:center; align-items:center; }
+.hero-right img { max-width:100%; width:420px; height:auto; border-radius:8px; object-fit:contain; }
+
+/* features */
+.home-features { margin: 40px 0; text-align:center; }
+.features-grid { display:flex; gap:16px; justify-content:space-between; flex-wrap:wrap; align-items:stretch; }
+.feature-card { flex:1 1 220px; padding:18px; border-radius:10px; background:#fff; box-shadow:0 6px 18px rgba(11,20,30,.03); text-align:center; }
+
+/* limit size of feature icons so they never overflow */
+.feature-card img,
+.feature-img {
+  display:block;
+  margin: 0 auto 12px;
+  width: 140px;
+  height: 140px;
+  max-width: 40%;
+  max-height: 140px;
+  object-fit: contain;
+}
+
+/* testimonials */
+.testimonials { margin: 40px 0; text-align:center; }
+.testimonial-grid { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+
+/* make cards a bit wider and responsive */
+.testimonial-card {
+  width: 260px;
+  padding:18px;
+  border-radius:10px;
+  background:#fff;
+  box-shadow:0 6px 18px rgba(11,20,30,.03);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+/* Avatar in testimonial */
+.testimonial-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover; /* or 'contain' if you prefer */
+  display:block;
+  margin: 6px auto 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  background: #fff;
+}
+
+/* testimonial text styling */
+.testimonial-text {
+  color:#334155;
+  margin: 8px 0 8px;
+  font-style: normal;
+  font-size: 14px;
+  line-height:1.45;
+}
+
+/* footer */
+.home-footer { margin-top:48px; text-align:center; padding:20px 0; color:#556; }
+
+/* -----------------------
+   Responsive breakpoints
+   ----------------------- */
+@media (max-width: 900px) {
+  .home-hero { gap:20px; padding:18px; }
+  .hero-right img { width:320px; }
+  .features-grid { gap:12px; }
+  .feature-card img,
+  .feature-img { width:120px; height:120px; max-width:45%; }
+  .testimonial-img { width:120px; height:120px; }
+  .testimonial-card { width: 220px; }
+}
+
+@media (max-width: 640px) {
+  .home-wrapper { padding:16px; }
+  .home-hero { flex-direction:column-reverse; text-align:center; align-items:center; }
+  .hero-left { width:100%; }
+  .hero-right img { width:260px; }
+  .features-grid { flex-direction:column; align-items:stretch; }
+  .testimonial-grid { justify-content:flex-start; overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+  .testimonial-card { flex: 0 0 80%; max-width:360px; width: 80%; margin-left: 8px; margin-right: 8px; }
+  .feature-card img,
+  .feature-img { width:140px; height:140px; }
+}
+
+.feature-card img,
+.feature-img {
+  display:block;
+  margin: 0 auto 12px;
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-right img {
+  max-width: 100%;
+  width: 420px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  background-color: #fff;
+}

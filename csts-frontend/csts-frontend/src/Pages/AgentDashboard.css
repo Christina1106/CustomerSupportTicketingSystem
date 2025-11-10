@@ -1,0 +1,290 @@
+/* src/Pages/AgentDashboard.css */
+.agent-dashboard-page {
+  display: flex;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, Arial, sans-serif;
+  background: #f8fafc;
+  color: #203243;
+}
+
+/* sidebar */
+.agent-sidebar {
+  width: 220px;
+  background: #fff;
+  border-right: 1px solid #e6eef8;
+  padding: 20px;
+  box-shadow: 2px 0 8px rgba(11,20,30,0.03);
+}
+
+.agent-sidebar h2 {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  color: #203243;
+}
+
+.agent-sidebar .nav-item {
+  padding: 10px 8px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  color: #4b5563;
+  cursor: pointer;
+}
+.agent-sidebar .nav-item.active {
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+/* main */
+.agent-main {
+  flex: 1;
+  padding: 28px;
+}
+
+.agent-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.agent-header h1 {
+  font-size: 1.5rem;
+  margin: 0;
+  color: #203243;
+}
+.agent-header .muted { color: #4b5563; margin-top: 6px; font-size: 0.95rem; }
+
+.agent-stats {
+  display: flex;
+  gap: 12px;
+}
+.agent-stats .stat {
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(11,20,30,0.04);
+  text-align: center;
+  min-width: 90px;
+}
+.stat-title { font-size: 0.85rem; color: #64748b; }
+.stat-value { font-size: 1.15rem; font-weight: 700; color: #203243; }
+
+/* tickets */
+.tickets-section h2 { margin-bottom: 12px; color: #203243; display:flex; align-items:center; gap:8px; }
+.tickets-table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 6px 18px rgba(11,20,30,0.04); padding: 12px; }
+.tickets-table { width: 100%; border-collapse: collapse; min-width: 800px; }
+.tickets-table th, .tickets-table td { padding: 10px 12px; border-bottom: 1px solid #eef2f7; text-align:left; color: #334155; font-size: 0.95rem; }
+.tickets-table thead th { background: #f1f5f9; font-weight: 700; color: #203243; }
+
+/* buttons */
+.btn { padding: 6px 10px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; }
+.btn-resolve { background: #22c55e; color: #fff; margin-right: 8px; }
+.btn-comment { background: #2563eb; color: #fff; }
+
+/* empty / loading */
+.empty { padding: 30px; text-align:center; color:#64748b; }
+.loading { padding: 30px; text-align:center; color:#2563eb; font-weight:600; }
+
+/* modal */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; z-index: 9999; }
+.comment-modal { background: #fff; border-radius: 12px; padding: 20px; width: 100%; max-width: 520px; box-shadow: 0 8px 30px rgba(11,20,30,0.15); }
+.comment-modal h4 { margin:0 0 12px; color: #203243; }
+.comment-modal textarea { width: 100%; min-height: 110px; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+.modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top: 12px; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .agent-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .agent-stats { width: 100%; justify-content: space-between; }
+  .tickets-table { min-width: 600px; }
+  .agent-sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e6eef8; display:flex; gap:12px; align-items:center; justify-content:space-around; }
+}
+
+/* Add at the end of src/Pages/AgentDashboard.css (or global CSS) */
+
+/* Make backdrop block clicks but allow inner modal to be interactive */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;          /* very high so it sits above layout */
+  pointer-events: auto;   /* ensure clicks reach backdrop and modal */
+}
+
+/* modal itself */
+.comment-modal {
+  width: 100%;
+  max-width: 560px;
+  border-radius: 12px;
+  background: #fff;
+  padding: 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  z-index: 10000;         /* above backdrop */
+  pointer-events: auto;   /* allow clicks inside */
+}
+
+/* ensure buttons are clickable and visible */
+.cd-btn, .btn, .btn-resolve, .btn-comment {
+  cursor: pointer;
+  z-index: 10001;
+}
+
+/* keep sidebar buttons reachable */
+.agent-sidebar, .agent-main {
+  z-index: 1;
+}
+
+/* ensure modal sits above everything and clickable */
+.modal-backdrop, .cd-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+.comment-modal, .cd-modal {
+  z-index: 10000;
+  pointer-events: auto;
+}
+
+/* ensure left sidebar is below modals */
+.agent-sidebar {
+  z-index: 1;
+}
+
+.agent-comments { list-style: none; padding: 0; margin: 0 0 12px 0; }
+.agent-comments li { padding: 8px; border-radius: 6px; background: #fbfdff; margin-bottom: 8px; }
+
+/* ---------- Agent comments modal tidy-up ---------- */
+
+/* backdrop covers full screen and dims */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55); /* dark translucent */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200; /* above header/nav */
+  padding: 20px;
+}
+
+/* modal box */
+.comment-modal {
+  width: 760px;
+  max-width: calc(100% - 40px);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.18);
+  padding: 20px 22px;
+  box-sizing: border-box;
+  color: #0f172a;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* header */
+.comment-modal h4 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f172a;
+}
+
+/* comments list */
+.agent-comments {
+  list-style: none;
+  margin: 0 0 12px 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  border-radius: 8px;
+}
+
+/* single comment item */
+.agent-comments li {
+  background: #f8fafc; /* light card */
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15,23,42,0.03);
+  display: flex;
+  flex-direction: column;
+}
+
+/* commenter name + message row */
+.agent-comments li strong {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* comment timestamp */
+.agent-comments li .comment-meta {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* textarea styling */
+.comment-modal textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6edf3;
+  font-family: inherit;
+  font-size: 14px;
+  color: #0f172a;
+  box-sizing: border-box;
+  margin-top: 12px;
+  background: #fff;
+}
+
+/* modal actions row */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* reuse existing button classes but ensure spacing and sizes */
+.cd-btn.primary {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(37,99,235,0.12);
+}
+
+.cd-btn.outline {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid #e6edf3;
+  cursor: pointer;
+}
+
+/* small responsive tweak */
+@media (max-width: 640px) {
+  .comment-modal { width: 100%; padding: 16px; border-radius: 10px; }
+  .agent-comments { max-height: 180px; }
+  .comment-modal textarea { min-height: 90px; }
+  .modal-actions { gap: 8px; }
+}

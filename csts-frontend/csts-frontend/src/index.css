@@ -1,0 +1,28 @@
+/* index.css - global */
+:root {
+  --site-max-width: 1200px;
+  --page-padding: 24px;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: #fff;
+  color: #122;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* center everything inside a page container */
+.container {
+  max-width: var(--site-max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+  box-sizing: border-box;
+}

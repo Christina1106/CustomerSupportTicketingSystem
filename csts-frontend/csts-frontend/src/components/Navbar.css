@@ -1,0 +1,43 @@
+/* Navbar.css */
+.main-navbar {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px var(--page-padding);
+  background:#fff;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+
+/* use container to center navbar content */
+.main-navbar .container {
+  display:flex;
+  align-items:center;
+  width:100%;
+  gap:12px;
+}
+
+/* logo left */
+.nav-logo { font-weight:700; cursor:pointer; color:#0b2b4a; }
+
+/* push links to right */
+.nav-links { margin-left: auto; display:flex; align-items:center; gap:14px; }
+
+/* smaller touch targets */
+.nav-links a, .nav-links button {
+  text-decoration:none;
+  color:#4b3bff;
+  padding:8px 10px;
+  border-radius:6px;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+}
+
+/* responsive */
+@media (max-width:640px) {
+  .main-navbar .container { flex-direction:column; align-items:flex-start; gap:8px; padding:8px 0; }
+  .nav-links { width:100%; gap:8px; flex-wrap:wrap; margin-left:0; }
+}
